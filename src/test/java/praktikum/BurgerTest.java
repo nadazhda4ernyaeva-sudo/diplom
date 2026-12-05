@@ -7,6 +7,8 @@ import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.junit.MockitoJUnitRunner;
 
+import java.util.List;
+
 import static org.junit.Assert.assertEquals;
 
 @RunWith(MockitoJUnitRunner.class)
@@ -37,8 +39,7 @@ public class BurgerTest {
     @Test
     public void shouldAddIngredientToBurger() {
         burger.addIngredient(sauceMock);
-        assertEquals(1, burger.ingredients.size());
-        assertEquals(sauceMock, burger.ingredients.get(0));
+        assertEquals(List.of(sauceMock), burger.ingredients);
     }
 
     @Test
@@ -48,8 +49,7 @@ public class BurgerTest {
 
         burger.removeIngredient(0);
 
-        assertEquals(1, burger.ingredients.size());
-        assertEquals(fillingMock, burger.ingredients.get(0));
+        assertEquals(List.of(fillingMock), burger.ingredients);
     }
 
     @Test
@@ -59,8 +59,7 @@ public class BurgerTest {
 
         burger.moveIngredient(0, 1);
 
-        assertEquals(fillingMock, burger.ingredients.get(0));
-        assertEquals(sauceMock, burger.ingredients.get(1));
+        assertEquals(List.of(fillingMock, sauceMock), burger.ingredients);
     }
 
     @Test
